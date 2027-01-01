@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:">
+  <title>Photo Tracer</title>
+  <style>
+    body { margin: 0; font: 10.5pt/1.45 "Segoe UI", sans-serif; color: #1b1f21; }
+    h1 { margin: 0; font-size: 17pt; overflow-wrap: anywhere; }
+    h2 { margin: 18pt 0 5pt; padding-bottom: 3pt; font-size: 12.5pt; border-bottom: 1.5pt solid #d08a1e; break-after: avoid; }
+    h3 { margin: 9pt 0 2pt; font-size: 10.5pt; color: #8a5a10; break-after: avoid; }
+    .made { margin: 2pt 0 12pt; color: #5c6462; font-size: 9pt; }
+    .top { display: grid; grid-template-columns: 190pt 1fr; gap: 14pt; align-items: start; }
+    .top img { width: 100%; max-height: 210pt; object-fit: contain; }
+    #answer { margin: 0; font-size: 13pt; }
+    ul { margin: 0; padding-left: 14pt; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    td { padding: 2.5pt 8pt 2.5pt 0; vertical-align: top; border-bottom: .5pt solid #d5d9d7; overflow-wrap: anywhere; white-space: pre-line; }
+    td:first-child { width: 36%; color: #47504d; }
+    tr { break-inside: avoid; }
+    .full { font-size: 8.5pt; }
+    .full td:last-child { width: 17%; color: #5c6462; }
+  </style>
+</head>
+<body>
+  <h1 id="name"></h1>
+  <p class="made" id="made"></p>
+  <div class="top"><img id="picture" alt=""><p id="answer"></p></div>
+  <div id="body"></div>
+  <script src="report.js"></script>
+</body>
+</html>

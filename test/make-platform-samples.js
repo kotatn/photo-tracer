@@ -1,0 +1,23 @@
+'use strict';
+// Files that look like downloads from different platforms. Everything in them is made up.
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const out = path.join(root, 'samples-platforms');
+const exe = path.join(root, 'et', 'exiftool.exe');
+const plant = (file, args) => execFileSync(exe, ['-config', '', '-@', '-'], { input: ['-overwrite_original', '-q', '-charset', 'filename=utf8', ...args, file].join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit'] });
+fs.mkdirSync(out, { recursive: true });
+const film = path.join(out, 'film.mp4');
+execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'make-video.ps1'), '-Picture', path.join(root, 'samples', 'bridge edited.jpg'), '-Out', film], { stdio: 'inherit' });
+const dates = (d) => ['CreateDate', 'ModifyDate', 'TrackCreateDate', 'TrackModifyDate', 'MediaCreateDate', 'MediaModifyDate'].map((n) => `-QuickTime:${n}=${d}`);
+const NONE = '0000:00:00 00:00:00';
+const video = (name, date, args) => { const f = path.join(out, name); fs.copyFileSync(film, f); plant(f, [...dates(date), ...args]); };
+const photo = (name, args) => { const f = path.join(out, name); fs.copyFileSync(path.join(root, 'samples', 'from social.jpg'), f); if (args.length) plant(f, args); };
+video('phone.mp4', '2026:05:14 08:15:02', ['-Keys:CreationDate=2026:05:14 09:15:02+01:00', '-Keys:Make=Apple', '-Keys:Model=iPhone 15', '-Keys:Software=19.1', '-Keys:GPSCoordinates=51.5007, -0.1219, 12']);
+video('Snaptik.app_7639669641786163200.mp4', NONE, ['-ItemList:Comment=vid:v24044gl0000demo0sample0file0', '-ItemList:Encoder=Lavf58.76.100']);
+video('plain.mp4', NONE, []);
+photo('IMG-20260514-WA0007.jpg', []);
+photo('from Facebook.jpg', ['-IPTC:SpecialInstructions=FBMD0a000a43020000demo']);
+fs.unlinkSync(film);
+console.log(fs.readdirSync(out).map((f) => `${fs.statSync(path.join(out, f)).size} ${f}`).join('\n'));

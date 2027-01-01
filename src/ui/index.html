@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Photo Tracer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><img src="logo.svg" alt="" width="38" height="38"><div><strong id="brand-name"></strong><span data-t="tagline"></span></div></div>
+    <div class="tools" role="toolbar" id="toolbar">
+      <button id="open-files" data-icon="photo"><span data-t="openFiles"></span></button>
+      <button id="open-folder" data-icon="folder"><span data-t="openFolder"></span></button>
+      <button id="open-link" data-icon="link"><span data-t="link"></span></button>
+      <i class="sep"></i>
+      <button id="clean" data-icon="clean" disabled><span data-t="clean"></span></button>
+      <button id="pdf" data-icon="pdf" disabled><span data-t="pdf"></span></button>
+      <i class="sep"></i>
+      <button id="clear" data-icon="clear" disabled><span data-t="clear"></span></button>
+      <button id="open-settings" data-icon="settings"><span data-t="settings"></span></button>
+    </div>
+  </header>
+  <main>
+    <aside><h2><span data-t="files"></span> <em id="file-count">0</em></h2><ul id="files"></ul></aside>
+    <div class="page" id="page">
+      <div class="empty" id="empty">
+        <img src="logo.svg" alt="" width="84" height="84">
+        <h1 data-t="emptyTitle"></h1>
+        <p data-t="emptyText"></p>
+        <button id="empty-open" data-t="emptyButton"></button>
+      </div>
+      <article id="report" hidden>
+        <section class="top">
+          <div class="shots" id="shots"></div>
+          <div class="answer"><h1 id="name"></h1><p id="answer"></p><button id="copy-answer" class="small" data-t="copyAnswer"></button><ul id="findings"></ul><ul id="related"></ul></div>
+        </section>
+        <section><h2 data-t="basics"></h2><div class="groups" id="groups"></div></section>
+        <section class="all">
+          <h2><span id="table-title"></span><button id="copy-all" class="small" data-t="copyAll"></button><label><span class="sr" data-t="filter"></span><input id="tag-search" type="search" spellcheck="false"></label></h2>
+          <table><thead><tr><th data-t="field"></th><th data-t="value"></th><th data-t="group"></th></tr></thead><tbody id="tags"></tbody></table>
+          <p id="tags-empty" data-t="noMatch" hidden></p>
+        </section>
+      </article>
+    </div>
+    <div class="drop-hint" data-t="dropHint"></div>
+  </main>
+  <footer><span id="status" role="status"></span><span id="version"></span></footer>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title" data-t="settings"></h2>
+      <fieldset><legend data-t="theme"></legend><div class="choice">
+        <label><input type="radio" name="theme" value="dark"><span data-t="themeDark"></span></label>
+        <label><input type="radio" name="theme" value="light"><span data-t="themeLight"></span></label>
+        <label><input type="radio" name="theme" value="system"><span data-t="themeSystem"></span></label>
+      </div></fieldset>
+      <fieldset><legend data-t="accent"></legend><div class="swatches" id="swatches"></div></fieldset>
+      <section class="about"><h3 data-t="about"></h3><p data-t="aboutText"></p></section>
+      <div class="end"><button type="button" id="close-settings" class="push" data-t="close"></button></div>
+    </form>
+  </dialog>
+  <dialog id="link" aria-labelledby="link-title">
+    <form id="link-form">
+      <h2 id="link-title" data-t="linkTitle"></h2>
+      <section class="about">
+        <p id="link-text" data-t="linkText"></p>
+        <div class="ask"><input id="link-input" type="text" inputmode="url" spellcheck="false" autocomplete="off" aria-labelledby="link-text" placeholder="https://"><button class="push" data-t="linkFind"></button></div>
+        <div id="link-result" role="status"></div>
+        <div class="more" id="link-more" hidden><button type="button" id="link-look" class="push" data-t="lookUp"></button><button type="button" id="link-open" class="push" data-t="openPost"></button></div>
+        <p class="hint" data-t="linkHint"></p>
+      </section>
+      <div class="end"><button type="button" id="close-link" class="push" data-t="close"></button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Photo Tracer",
+  "defaults": { "theme": "dark", "accent": "amber" },
+  "accents": {
+    "amber": { "dark": "#f0a63c", "light": "#955800" },
+    "blue": { "dark": "#74b4ec", "light": "#1c5f9e" },
+    "teal": { "dark": "#55c4b6", "light": "#0a6b60" },
+    "green": { "dark": "#8fc765", "light": "#3c6f17" },
+    "coral": { "dark": "#f48a76", "light": "#a93a26" }
+  }
+}

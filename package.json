@@ -1,0 +1,64 @@
+{
+  "name": "photo-tracer",
+  "productName": "Photo Tracer",
+  "version": "1.6.0",
+  "description": "See what your photos and videos remember, in plain words",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "setup": "node scripts/get-exiftool.js",
+    "test": "node --test test/engine.test.js test/clean.test.js",
+    "smoke": "electron test/smoke.js",
+    "build": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "local.phototracer",
+    "files": [
+      "src/**/*",
+      "brand.json",
+      "icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "et",
+        "to": "et"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "signExecutable": false
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "nsis": {
+      "guid": "621d8ee0-67a3-50b5-8a02-b553dd97334e",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Photo Tracer",
+      "artifactName": "Photo-Tracer-Setup-${version}.exe",
+      "installerLanguages": [
+        "en_US"
+      ],
+      "deleteAppDataOnUninstall": true
+    },
+    "extraFiles": [
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.md"
+    ]
+  },
+  "author": "Photo Tracer contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+out/
+et/
+older-versions/
+*.exe
+*.log
