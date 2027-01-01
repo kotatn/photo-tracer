@@ -10,7 +10,7 @@
     "setup": "node scripts/get-exiftool.js",
     "test": "node --test test/engine.test.js test/clean.test.js",
     "smoke": "electron test/smoke.js",
-    "build": "electron-builder --win nsis"
+    "build": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
     "electron": "45.8.3",

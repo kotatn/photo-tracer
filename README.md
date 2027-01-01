@@ -16,7 +16,7 @@ The 200 weird fields are still there, right below, with a search box.
 
 Windows 10 or 11, 64-bit. Grab the setup file from [Releases](../../releases) and open it.
 
-Windows will probably complain about an unknown publisher, because signing an app costs money and this is free. Click **More info**, then **Run anyway**. If you don't trust it, fair enough, the code is all here and you can build it yourself.
+Windows will probably complain about an unknown publisher, because signing an app costs money and this is free. Click **More info**, then **Run anyway**. GitHub builds the file straight from this code, and you can also build it yourself.
 
 ## What you can do with it
 
